@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Money Given</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+   
+
+<div class="container mt-5">
+    <div class="d-flex justify-content-between mb-3">
+    <a href="/" class="btn btn-secondary">🏠 Home</a>
+    <a href="/logout" class="btn btn-outline-secondary">🚪 Logout</a>
+</div>
+<div class="card shadow-lg p-4 rounded-4">
+<h3 class="mb-4 text-warning text-center">💸 Give Money</h3>
+
+<form action="/add" method="POST">
+<input type="hidden" name="type" value="given">
+
+<div class="mb-3">
+<label class="form-label">Amount</label>
+<input type="number" name="amount" id="amountInput" class="form-control mb-3" placeholder="Amount" required><small id="amountWords" class="text-muted"></small>
+<p id="amountWords" class="text-muted mt-2"></p>
+</div>
+
+<div class="mb-3">
+<label class="form-label">Person Name</label>
+<input type="text" name="person" class="form-control mb-3" placeholder="Person Name" required>
+</div>
+
+<div class="mb-3">
+<label class="form-label">Reason / Category</label>
+<input type="text" name="category" class="form-control mb-3" placeholder="Reason" required>
+</div>
+
+<div class="mb-3">
+<label class="form-label">Date</label>
+<input type="date" name="date" class="form-control mb-3" value="{{ today }}" required>
+</div>
+
+<button class="btn btn-warning w-100">Add Given</button>
+</form>
+<a href="/" class="btn btn-secondary mt-3">⬅ Back</a>
+</div>
+</div>
+
+<script>
+const amountInput = document.getElementById("amount");
+const amountWords = document.getElementById("amountWords");
+amountInput.addEventListener("input", function(){
+    const val = parseInt(this.value) || 0;
+    amountWords.textContent = toWords(val);
+});
+function toWords(num){
+    const units = ["","One","Two","Three","Four","Five","Six","Seven","Eight","Nine"];
+    const teens = ["Ten","Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen","Seventeen","Eighteen","Nineteen"];
+    const tens = ["","","Twenty","Thirty","Forty","Fifty","Sixty","Seventy","Eighty","Ninety"];
+    if(num==0) return "Zero";
+    if(num<10) return units[num];
+    if(num<20) return teens[num-10];
+    if(num<100) return tens[Math.floor(num/10)] + (num%10 ? " "+units[num%10]:"");
+    return num;
+}
+</script>
+<script>
+function numberToWords(num) {
+    const a = ["","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten",
+               "Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen","Seventeen","Eighteen","Nineteen"];
+    const b = ["","","Twenty","Thirty","Forty","Fifty","Sixty","Seventy","Eighty","Ninety"];
+
+    if (num < 20) return a[num];
+    if (num < 100) return b[Math.floor(num/10)] + " " + a[num%10];
+    if (num < 1000) return a[Math.floor(num/100)] + " Hundred " + numberToWords(num%100);
+    if (num < 100000) return numberToWords(Math.floor(num/1000)) + " Thousand " + numberToWords(num%1000);
+    if (num < 10000000) return numberToWords(Math.floor(num/100000)) + " Lakh " + numberToWords(num%100000);
+    return numberToWords(Math.floor(num/10000000)) + " Crore " + numberToWords(num%10000000);
+}
+
+document.getElementById("amountInput").addEventListener("input", function() {
+    let val = this.value;
+
+    if (!val) {
+        document.getElementById("amountWords").innerText = "";
+        return;
+    }
+
+    let words = numberToWords(parseInt(val)) + " Rupees Only";
+    document.getElementById("amountWords").innerText = words;
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Money with People Statement</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container mt-3">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+
+    <a href="/" class="btn btn-secondary btn-sm">🏠 Home</a>
+
+    <div>
+        <span class="me-3 fw-bold">👤 {{ session['user'] }}</span>
+        <a href="/logout" class="btn btn-outline-secondary btn-sm">🚪 Logout</a>
+    </div>
+
+</div>
+
+<div class="container mt-4">
+<h1 class="text-center mb-4">👥 Money with People</h1>
+
+<div class="card shadow-lg p-4 rounded-4">
+<h4 class="mb-3">Statement</h4>
+<div class="table-responsive">
+<table class="table table-bordered table-hover text-center">
+<thead class="table-dark">
+<tr>
+<th>Date</th>
+<th>Description</th>
+
+<!-- ONLY TEXT CHANGED (same style) -->
+<th>Given</th>
+<th>Returned</th>
+<th>Total Given</th>
+
+</tr>
+</thead>
+
+<tbody>
+{% for t in transactions %}
+<tr>
+<td>{{ t.date }}</td>
+<td>{{ t.description }}</td>
+
+<!-- GIVEN FIRST (RED) -->
+<td class="text-danger fw-bold">
+{% if t.given > 0 %}
+₹{{ t.given_fmt }}<br><small>{{ t.given_words }}</small>
+{% else %}-{% endif %}
+</td>
+
+<!-- RETURNED SECOND (GREEN) -->
+<td class="text-success fw-bold">
+{% if t.returned > 0 %}
+₹{{ t.returned_fmt }}<br><small>{{ t.returned_words }}</small>
+{% else %}-{% endif %}
+</td>
+
+<!-- TOTAL GIVEN (NO NEGATIVE DISPLAY) -->
+<td>
+₹{{ t.total_fmt }}<br>
+<small>{{ t.total_words }}</small>
+</td>
+
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</div>
+
+<a href="/" class="btn btn-secondary mt-3">⬅ Back</a>
+</div>
+</body>
+</html>

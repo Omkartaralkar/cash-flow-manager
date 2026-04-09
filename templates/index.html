@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cash Flow Manager</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+  <div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-3 px-2">
+
+        <!-- LEFT -->
+        <a href="/" class="btn btn-secondary">🏠 Home</a>
+
+        <!-- RIGHT -->
+        <div class="d-flex align-items-center">
+            <span class="me-3 fw-bold">👤 {{ session['user'] }}</span>
+            <a href="/logout" class="btn btn-outline-secondary">🚪 Logout</a>
+        </div>
+
+    </div>
+
+</div>
+<div class="container mt-4">
+
+<h1 class="text-center mb-4">💰 Cash Flow Manager</h1>
+
+<!-- Current Balance -->
+<div class="card shadow-lg p-4 text-center rounded-4 mb-4">
+<h5 class="text-muted">Current Balance</h5>
+<h2 class="text-primary fw-bold">₹{{ balance }}</h2>
+<p class="text-muted">{{ balance_words }}</p>
+</div>
+
+<!-- Money Given -->
+<div class="card shadow-lg p-4 text-center rounded-4 mb-4">
+<h5 class="text-muted">Money Given</h5>
+<h3 class="text-warning fw-bold">₹{{ total_given }}</h3>
+<p class="text-muted">{{ total_given_words }}</p>
+</div>
+
+<!-- Buttons -->
+<div class="d-flex justify-content-center gap-3 mb-4">
+    <a href="/add_income" class="btn btn-success btn-lg">➕ Add Money</a>
+    <a href="/add_expense" class="btn btn-danger btn-lg">➖ Withdraw</a>
+    <a href="/given" class="btn btn-warning btn-lg">💸 Given</a>
+    <a href="/return" class="btn btn-info btn-lg">💰 Return</a>
+    <a href="/people" class="btn btn-dark btn-lg">👥 People Statement</a>
+    <div class="d-flex justify-content-center gap-3 mb-4"></div>
+</div>
+
+<!-- Person-wise -->
+<div class="card shadow-lg p-4 rounded-4 mb-4">
+<h5 class="text-muted">👥 Money with People</h5>
+{% if person_data %}
+    {% for person, amount in person_data.items() %}
+        <p class="mb-1 fw-bold">
+            <a href="/person/{{ person }}">{{ person }}</a> → ₹{{ "{:,.0f}".format(amount) }}
+        </p>
+    {% endfor %}
+{% else %}
+    <p class="text-muted">No pending amounts</p>
+{% endif %}
+</div>
+
+<!-- Transactions Table -->
+<div class="card shadow-lg p-4 rounded-4">
+<h4 class="mb-3">🏦 Statement</h4>
+<div class="table-responsive">
+<table class="table table-bordered table-hover text-center">
+<thead class="table-dark">
+<tr>
+<th>Date</th>
+<th>Description</th>
+<th>Credit (Income)</th>
+<th>Debit (Expense)</th>
+<th>Balance</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+{% for t in transactions %}
+<tr>
+<td>{{ t.date }}</td>
+<td>{{ t.description }}</td>
+<td class="text-success fw-bold">{% if t.credit>0 %}₹{{ t.credit_fmt }}<br><small>{{ t.credit_words }}</small>{% else %}-{% endif %}</td>
+<td class="text-danger fw-bold">{% if t.debit>0 %}₹{{ t.debit_fmt }}<br><small>{{ t.debit_words }}</small>{% else %}-{% endif %}</td>
+<td>₹{{ t.balance_fmt }}<br><small>{{ t.balance_words }}</small></td>
+<td>
+<a href="/edit/{{ t.index }}" class="btn btn-sm btn-outline-primary">✏️</a>
+<a href="/delete/{{ t.index }}" class="btn btn-sm btn-outline-danger">❌</a>
+</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</div>
+
+</div>
+</body>
+</html>

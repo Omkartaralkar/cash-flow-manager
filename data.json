@@ -1,0 +1,21 @@
+{
+    "balance": 0.0,
+    "transactions": [
+        {
+            "type": "income",
+            "amount": 800000.0,
+            "category": "amsf ",
+            "date": "2026-04-09"
+        },
+        {
+            "type": "income",
+            "amount": 1000000,
+            "category": "asasc",
+            "date": "2026-04-09",
+            "person": ""
+        }
+    ],
+    "Omkar": {
+        "transactions": []
+    }
+}
